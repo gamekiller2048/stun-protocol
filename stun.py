@@ -20,7 +20,7 @@ class AttributeType(IntFlag):
     XorMappedAddress = 0x0020
 
 class StunHeader:
-    def __init__(self, method: Method, cls: Class, message_length: int, magic_cookie: int, transaction_id: bytes) -> None:
+    def __init__(self, method: Method, cls: Class, message_length: int, magic_cookie: int, transaction_id: bytes):
         self.method: Method = method
         self.cls: Class = cls
         self.message_length: int = message_length
@@ -50,13 +50,13 @@ class StunHeader:
         return StunHeader(method, cls, message_length, magic_cookie, transaction_id)
 
 class StunAttribute:
-    def __init__(self, type: AttributeType, length: int, value) -> None:
+    def __init__(self, type: AttributeType, length: int, value):
         self.type: AttributeType = type
         self.length: int = length
         self.value = value
 
 class StunBody:
-    def __init__(self, attributes: list[StunAttribute]) -> None:
+    def __init__(self, attributes: list[StunAttribute]):
         self.attributes: list[StunAttribute] = attributes
 
     def pack(self) -> bytes:
@@ -106,7 +106,7 @@ class StunBody:
         return StunBody(attributes)
 
 class StunPacket:
-    def __init__(self, header: StunHeader, body: StunBody) -> None:
+    def __init__(self, header: StunHeader, body: StunBody):
         self.header: StunHeader = header
         self.body: StunBody = body
     
