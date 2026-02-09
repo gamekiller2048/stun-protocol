@@ -27,7 +27,7 @@ class StunHeader:
         self.magic_cookie: int = magic_cookie
         self.transaction_id: bytes = transaction_id
 
-    def pack(self):
+    def pack(self) -> bytes:
         message_type = self.method | self.cls
         assert message_type < (1 << 15)
         assert not (0b11 & self.message_length)
@@ -59,6 +59,10 @@ class StunBody:
     def __init__(self, attributes: list[StunAttribute]) -> None:
         self.attributes: list[StunAttribute] = attributes
 
+    def pack(self) -> bytes:
+        assert not self.attributes # TODO: pack the body
+        return b''
+
     @staticmethod
     def unpack(payload, transaction_id: bytes) -> StunBody:
         attributes = []
@@ -87,10 +91,13 @@ class StunBody:
                         address = x_address ^ (MAGIC_COOKIE.to_bytes() + transaction_id)
                         address = address.hex()
                     else:
-                        raise RuntimeError(f'invalid family {family}')
+                        raise RuntimeError(f'invalid family address {family}')
                     
                     attr_value = {'port': port, 'address': address}
-            
+                
+                case _:
+                    assert RuntimeError('')
+
             off += 16 + 16 + attr_length
             off += off % 32
 
@@ -103,8 +110,8 @@ class StunPacket:
         self.header: StunHeader = header
         self.body: StunBody = body
     
-    def pack(self):
-        return self.header.pack()
+    def pack(self) -> bytes:
+        return self.header.pack() + self.body.pack()
     
     @staticmethod
     def unpack(payload: bytes, transaction_id: bytes) -> StunPacket:
