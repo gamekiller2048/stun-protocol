@@ -68,7 +68,7 @@ class StunBody:
         attributes = []
 
         off = 0
-        while off  < len(payload):
+        while off < len(payload):
             attr_type, attr_length = struct.unpack('>HH', payload[off: off + 4])
             attr_type = AttributeType(attr_type)
 
@@ -91,12 +91,12 @@ class StunBody:
                         address = x_address ^ (MAGIC_COOKIE.to_bytes() + transaction_id)
                         address = address.hex()
                     else:
-                        raise RuntimeError(f'invalid family address {family}')
+                        raise RuntimeError(f'invalid address family {family}')
                     
                     attr_value = {'port': port, 'address': address}
                 
                 case _:
-                    assert RuntimeError('')
+                    assert RuntimeError('TODO or Error')
 
             off += 16 + 16 + attr_length
             off += off % 32
